@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareMate - HealthTech App</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f0f8ff; }
+    .container { max-width: 400px; margin: auto; padding: 20px; background: #fff; border-radius: 10px; margin-top: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    h2 { text-align: center; color: #0077b6; }
+    label { display: block; margin-top: 15px; }
+    input, select, button { width: 100%; padding: 10px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc; }
+    button { background-color: #0077b6; color: white; font-weight: bold; cursor: pointer; }
+    .hidden { display: none; }
+    .buzzer-btns button { margin: 10px 0; background-color: #ff6b6b; }
+    .section { margin-top: 20px; }
+    .card { background: #e6f4f1; padding: 10px; margin-top: 10px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container" id="login-section">
+    <h2>CareMate Login</h2>
+    <label for="mobile">Enter Mobile Number:</label>
+    <input type="text" id="mobile" placeholder="e.g. 9876543210" />
+    <button onclick="login()">Login</button>
+  </div>
+
+  <div class="container hidden" id="hospital-section">
+    <h2>Hospital Details</h2>
+    <label for="hospital">Hospital Name:</label>
+    <input type="text" id="hospital" placeholder="e.g. Apollo" />
+    <label for="area">Area:</label>
+    <input type="text" id="area" placeholder="e.g. Hyderabad" />
+    <button onclick="fetchDetails()">Get Info</button>
+  </div>
+
+  <div class="container hidden" id="info-section">
+    <h2>Patient Dashboard</h2>
+    <div class="section">
+      <h3>📝 Patient Details</h3>
+      <div class="card" id="patient-info"></div>
+    </div>
+
+    <div class="section">
+      <h3>🛎️ Patient Buzzer</h3>
+      <div class="buzzer-btns">
+        <button onclick="buzz('Need Water')">💧 Need Water</button>
+        <button onclick="buzz('Emergency')">🚨 Emergency</button>
+        <button onclick="buzz('Need Food')">🍽️ Food</button>
+        <button onclick="buzz('Need Washroom')">🚻 Washroom</button>
+      </div>
+      <div id="buzz-response"></div>
+    </div>
+
+    <div class="section">
+      <h3>🤖 AI Hospital Tracker</h3>
+      <div class="card">
+        <p><strong>Doctors Available:</strong> 7</p>
+        <p><strong>Beds Available:</strong> 12</p>
+        <p><strong>Test Results Ready:</strong> 4 reports</p>
+        <p><strong>Peak Hours:</strong> 10 AM - 1 PM</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      const mobile = document.getElementById('mobile').value;
+      if (mobile.length === 10) {
+        document.getElementById('login-section').classList.add('hidden');
+        document.getElementById('hospital-section').classList.remove('hidden');
+      } else {
+        alert('Please enter a valid 10-digit mobile number.');
+      }
+    }
+
+    function fetchDetails() {
+      const hospital = document.getElementById('hospital').value;
+      const area = document.getElementById('area').value;
+
+      if (hospital && area) {
+        document.getElementById('hospital-section').classList.add('hidden');
+        document.getElementById('info-section').classList.remove('hidden');
+
+        document.getElementById('patient-info').innerHTML = `
+          <p><strong>Hospital:</strong> ${hospital}, ${area}</p>
+          <p><strong>Condition:</strong> Stable</p>
+          <p><strong>Room:</strong> 304B</p>
+          <p><strong>Billing:</strong> ₹12,800 pending</p>
+          <p><strong>Doctor:</strong> Dr. Priya Sharma</p>
+        `;
+      } else {
+        alert('Please fill both hospital name and area.');
+      }
+    }
+
+    function buzz(reason) {
+      const response = document.getElementById('buzz-response');
+      response.innerHTML = `🚨 Alert sent to nearest nurse: <strong>${reason}</strong>`;
+    }
+  </script>
+</body>
+</html>
